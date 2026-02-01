@@ -7,7 +7,7 @@
 #
 ###################### YOUR CODE BELOW THIS LINE #######################
 
-newList = None
+newList = [1] 
 
 ########################################################################
 
@@ -31,7 +31,9 @@ appendElement = "ok?"
 #
 ###################### YOUR CODE BELOW THIS LINE #######################
 
-listCopy = None
+listCopy = list(list1)  # make a copy
+listCopy.append(appendElement)  # append element to the copy
+
 
 ########################################################################
 
@@ -55,7 +57,9 @@ cycleMeCopy = list(cycleMe)
 #
 ###################### YOUR CODE BELOW THIS LINE #######################
 
-
+# Do two round-robin turns: remove first element, append to end, twice
+cycleMe.append(cycleMe.pop(0))
+cycleMe.append(cycleMe.pop(0))
 
 ########################################################################
 
@@ -74,7 +78,9 @@ keepMe = clearJustMe
 #
 ###################### YOUR CODE BELOW THIS LINE #######################
 
-
+# Make a copy so clearing clearJustMe doesn't affect keepMe
+clearJustMe = list(clearJustMe)
+clearJustMe.clear()
 
 ########################################################################
 
@@ -93,7 +99,8 @@ loseMe = clearAll
 #
 ###################### YOUR CODE BELOW THIS LINE #######################
 
-
+# Clear the list in place to affect all references
+clearAll.clear()
 
 ########################################################################
 
@@ -111,7 +118,7 @@ allScoresCopy = list(allScores)
 #
 ###################### YOUR CODE BELOW THIS LINE #######################
 
-top3Scores = None
+top3Scores = sorted(allScores, reverse=True)[:3]
 
 ########################################################################
 
